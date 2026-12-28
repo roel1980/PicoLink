@@ -40,14 +40,16 @@ public sealed class App : Application
             if (window.Handler?.PlatformView is not Microsoft.UI.Xaml.Window native) return;
             native.AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Resources", "picolink.ico"));
             var allowClose = false;
+            var shuttingDown = false;
             native.AppWindow.Closing += async (_, e) =>
             {
                 if (allowClose) return;
                 e.Cancel = true;
-                if (page.Model.Busy || page.Model.Sending) return;
+                if (shuttingDown || page.Model.Busy || page.Model.Sending) return;
+                shuttingDown = true;
                 await page.StopAsync();
                 allowClose = true;
-                native.Close();
+                native.DispatcherQueue.TryEnqueue(() => native.Close());
             };
         };
         return window;

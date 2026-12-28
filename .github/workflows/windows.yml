@@ -23,6 +23,10 @@ jobs:
         run: dotnet test tests/PicoLink.Tests -c Release
       - name: Build portable x64 app
         run: ./publish.ps1
+      - name: Check the published Windows app starts
+        shell: powershell
+        timeout-minutes: 2
+        run: ./tests/Startup.ps1
       - name: Upload Windows application
         uses: actions/upload-artifact@v4
         with:
