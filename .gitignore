@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.idea/
+artifacts/
+*.user
+*.log
+*.uf2
+*.pubxml.user
+.DS_Store

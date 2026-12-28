@@ -1,0 +1,31 @@
+name: PicoLink for Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Select .NET 10 SDK
+        shell: pwsh
+        run: dotnet --version
+      - name: Install MAUI for Windows
+        run: dotnet workload install maui-windows
+      - name: Run tests
+        run: dotnet test tests/PicoLink.Tests -c Release
+      - name: Build portable x64 app
+        run: ./publish.ps1
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: PicoLink-win-x64
+          path: artifacts/PicoLink/
+          if-no-files-found: error

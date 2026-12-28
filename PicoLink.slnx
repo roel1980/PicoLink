@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PicoLink/PicoLink.csproj" />
+    <Project Path="src/PicoLink.Core/PicoLink.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PicoLink.Tests/PicoLink.Tests.csproj" />
+  </Folder>
+</Solution>
